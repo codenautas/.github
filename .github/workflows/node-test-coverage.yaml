@@ -27,6 +27,6 @@ jobs:
         npm run test-ci
 
     - name: Coveralls
-      uses: coverallsapp/github-action@master
+      uses: coverallsapp/github-action@7eaec0f9ffb3343970b8447736fc85442e961b67
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}

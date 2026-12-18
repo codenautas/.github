@@ -30,9 +30,9 @@ jobs:
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: |
         if [ -f bin/qa-control-run.js ]; then
-          node bin/qa-control-run.js . --repo-is $GITHUB_REPOSITORY
+          node bin/qa-control-run.js . --repo-is $GITHUB_REPOSITORY --in-ci
         else
-          npx qa-control . --repo-is $GITHUB_REPOSITORY
+          npx qa-control . --repo-is $GITHUB_REPOSITORY --in-ci
         fi
 
     - name: Resumen

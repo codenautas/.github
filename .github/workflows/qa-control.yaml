@@ -38,6 +38,7 @@ jobs:
     - name: Resumen
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: |
+        RESULTS="$RUNNER_TEMP/qa-control-results.md"
         {
           echo "### Results"
           echo ""
@@ -46,7 +47,7 @@ jobs:
           echo "| vulnerable dependencies (npm audit, level ${{ inputs.audit-level }}) | ${{ steps.audit.outcome  }} |"
           echo "| dev conventions (qa-control) | ${{ steps.qacontrol.outcome }} |"
           echo ""
-        } >> "$GITHUB_STEP_SUMMARY"
+        } > "$RESULTS"
         if [ "${{ steps.audit.outcome }}" != "success" ]; then
           {
             echo "<details><summary>npm audit</summary>"
@@ -56,7 +57,13 @@ jobs:
             echo '```'
             echo ""
             echo "</details>"
-          } >> "$GITHUB_STEP_SUMMARY"
+          } >> "$RESULTS"
+        fi
+        # qa-control-local.md (lo escribe qa-control) tiene el renglón donde van los resultados
+        if [ -f qa-control-local.md ]; then
+          sed -e "/<!-- qa-control results -->/{r $RESULTS" -e 'd}' qa-control-local.md >> "$GITHUB_STEP_SUMMARY"
+        else
+          cat "$RESULTS" >> "$GITHUB_STEP_SUMMARY"
         fi
 
   osv:
